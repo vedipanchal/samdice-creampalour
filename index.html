@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SAMD – Savor the Darkness. An ultra-premium, artisan ice cream experience crafted for the most discerning palates. Indulge in our signature dark chocolate collection." />
+  <title>SAMD – Savor the Darkness | Ultra-Premium Ice Cream Parlor</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- CUSTOM PREMIUM BACKGROUND OVERRIDE -->
+  <style>
+    /* 1. Deep Espresso Premium Background */
+    body, html {
+      background-color: #0b0504 !important; 
+      color: #fdfbf7;
+    }
+    
+    /* Gradient: Top se pure black (taaki video blend ho) aur niche dark chocolate */
+    section, .collection, .craft, .testimonials, .contact, .footer {
+      background: linear-gradient(180deg, #000000 0%, #170a05 40%, #0b0504 100%) !important;
+    }
+    /* Video ke upar ka shadow hata diya taaki video bright aur clear dikhe */
+    .hero-video {
+      filter: brightness(1.4) contrast(1.1) !important;
+    }
+    .hero-video-overlay {
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.8) 70%, #000000 100%) !important;
+    }
+    /* 2. Shimmering Gold Text Animation */
+    .section-title, .hero-title, .logo-text {
+      background: linear-gradient(45deg, #D4AF37, #FFDF73, #D4AF37, #b58500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% auto;
+      animation: textShimmer 4s infinite linear;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.1) !important;
+    }
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    /* 3. Button Hover Glow & Pop */
+    .btn, .btn-gold, .btn-sm-gold {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .btn:hover, .btn-gold:hover, .btn-sm-gold:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4) !important;
+      color: #170a05 !important;
+      background: #D4AF37 !important;
+      border-color: #FFDF73 !important;
+    }
+    /* 4. Cards 3D Lift (Flavors, Craft, Testimonials) */
+    .flavor-card, .testi-card, .craft-card {
+      transition: all 0.5s ease !important;
+      border: 1px solid rgba(212, 175, 55, 0.05) !important;
+      background: rgba(20, 8, 4, 0.6) !important;
+      backdrop-filter: blur(10px);
+    }
+    .flavor-card:hover, .testi-card:hover, .craft-card:hover {
+      transform: translateY(-12px) !important;
+      border-color: rgba(212, 175, 55, 0.6) !important;
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15) !important;
+      background: rgba(30, 15, 8, 0.8) !important;
+    }
+    /* 5. Navbar Link Expanding Underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 5px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background-color: #D4AF37;
+      transition: all 0.4s ease;
+      transform: translateX(-50%);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+      box-shadow: 0 0 10px #D4AF37;
+    }
+    /* 6. Main Image Magnetic Glow */
+    .product-hero-img {
+      transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .product-hero-img:hover {
+      filter: drop-shadow(0 0 40px rgba(212,175,55,0.5));
+      transform: scale(1.05) rotate(-1deg);
+    }
+    /* --- Move the Gold Star Badge to the Bottom Right Corner --- */
+    /* --- Fix the Gold Star Badge Overlap --- */
+    .hero-badge {
+      position: absolute !important;
+      bottom: 25% !important; /* Buttons se thoda upar utha diya */
+      right: 5% !important;   /* Screen ke ekdum right kone mein push kar diya */
+      top: auto !important;
+      left: auto !important;
+      transform: scale(0.8) !important; /* Size thoda sa adjust kiya taaki fit lage */
+      z-index: 20 !important;
+    }
+    /* Mobile phone par safely rakhne ke liye */
+    @media (max-width: 768px) {
+      .hero-badge {
+        bottom: auto !important;
+        top: 15% !important; /* Mobile mein button se door upar ki taraf rakha hai */
+        right: 5% !important;
+        transform: scale(0.6) !important;
+      }
+    }
+
+    /* --- NAYA CSS: Flavor Images aur unka Hover Animation --- */
+    .flavor-card-inner {
+      padding: 0 !important; 
+      overflow: hidden;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .flavor-img-wrapper {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    }
+    .flavor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.6s ease;
+      filter: brightness(0.85); /* Normal mode mein thodi dark */
+    }
+    .flavor-card:hover .flavor-img {
+      transform: scale(1.1) rotate(2deg); /* Hover par image badi aur thodi tilt hogi */
+      filter: brightness(1.15); /* Hover par chamkegi */
+    }
+    .flavor-text-wrap {
+      padding: 25px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <!-- ─────────────── NAVIGATION ─────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" id="nav-logo-link">
+        <span class="logo-text">SAMD</span>
+        <span class="logo-sub">EST. MMXXIV</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="#collection" class="nav-link" id="nav-collection">Collection</a></li>
+        <li><a href="#craft" class="nav-link" id="nav-craft">Our Craft</a></li>
+        <li><a href="#contact" class="nav-link" id="nav-contact">Contact</a></li>
+      </ul>
+      <a href="#collection" class="nav-cta" id="nav-reserve-btn">Reserve a Taste</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <!-- ─────────────── HERO SECTION ─────────────── -->
+  <section class="hero" id="hero">
+    <!-- Cinematic background video -->
+    <div class="hero-video-wrapper">
+      <video
+        id="hero-video"
+        class="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        poster="ChatGPT Image May 22, 2026, 10_48_34 PM.png"
+      >
+        <source src="MASTER_CINEMATIC_ICE_CREAM_AD.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-video-overlay"></div>
+      <!-- Cold mist particle canvas -->
+      <canvas id="particles-canvas" class="particles-canvas"></canvas>
+    </div>
+    <!-- Floating frozen particles (CSS) -->
+    <div class="frost-particles" aria-hidden="true">
+      <div class="frost-p fp1"></div>
+      <div class="frost-p fp2"></div>
+      <div class="frost-p fp3"></div>
+      <div class="frost-p fp4"></div>
+      <div class="frost-p fp5"></div>
+      <div class="frost-p fp6"></div>
+      <div class="frost-p fp7"></div>
+      <div class="frost-p fp8"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Artisan · Dark · Decadent</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title" id="hero-heading">
+        <span class="title-line tl1">SAMD</span>
+        <span class="title-divider">—</span>
+        <span class="title-line tl2">Savor the<br /><em>Darkness</em></span>
+      </h1>
+      <p class="hero-subtitle">
+        Where premium chocolate meets frozen artistry.<br />
+        A sensory experience crafted for the bold.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn btn-gold" id="explore-collection-btn">
+          <span>Explore Collection</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#craft" class="btn btn-ghost" id="our-story-btn">Our Story</a>
+      </div>
+      <!-- Gold badge -->
+      <div class="hero-badge" aria-hidden="true">
+        <svg class="badge-ring" viewBox="0 0 120 120">
+          <defs>
+            <path id="circle-path" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/>
+          </defs>
+          <text class="badge-ring-text">
+            <textPath href="#circle-path">✦ PREMIUM ARTISAN ✦ SINCE 2024 ✦ AWARD WINNING ✦</textPath>
+          </text>
+        </svg>
+        <span class="badge-center">★</span>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scroll-indicator" aria-label="Scroll down">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scroll</span>
+    </div>
+  </section>
+  <!-- ─────────────── MARQUEE STRIP ─────────────── -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>✦ Dark Chocolate Espresso</span>
+      <span>✦ Black Velvet Truffle</span>
+      <span>✦ Gold Leaf Ganache</span>
+      <span>✦ Midnight Caramel</span>
+      <span>✦ Obsidian Praline</span>
+      <span>✦ Dark Chocolate Espresso</span>
+      <span>✦ Black Velvet Truffle</span>
+      <span>✦ Gold Leaf Ganache</span>
+      <span>✦ Midnight Caramel</span>
+      <span>✦ Obsidian Praline</span>
+      <span>✦ Dark Chocolate Espresso</span>
+      <span>✦ Black Velvet Truffle</span>
+      <span>✦ Gold Leaf Ganache</span>
+      <span>✦ Midnight Caramel</span>
+      <span>✦ Obsidian Praline</span>
+    </div>
+  </div>
+  <!-- ─────────────── COLLECTION SECTION ─────────────── -->
+  <section class="collection" id="collection">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">— Signature Collection —</span>
+        <h2 class="section-title">The Dark Masterpieces</h2>
+        <p class="section-subtitle">Each creation is a study in contrasts — bittersweet depth, velvety texture, and the opulence of pure gold.</p>
+      </div>
+      <!-- Hero 3D product -->
+      <div class="product-hero reveal" id="product-hero-card">
+        <div class="product-tilt-wrapper" id="product-tilt">
+          <div class="product-glow-ring"></div>
+          <div class="product-image-container">
+            <img src="icecream.png" alt="SAMD Signature Dark Chocolate Ice Cream with gold leaf and dripping ganache" class="product-hero-img" id="product-main-img" loading="eager" />
+            <div class="product-shimmer"></div>
+            <!-- Floating detail labels -->
+            <div class="product-label pl-top-right">
+              <span class="label-dot"></span>
+              <span class="label-text">Edible Gold Leaf</span>
+            </div>
+            <div class="product-label pl-bottom-left">
+              <span class="label-dot"></span>
+              <span class="label-text">72% Dark Ganache</span>
+            </div>
+            <div class="product-label pl-top-left">
+              <span class="label-dot"></span>
+              <span class="label-text">Velvet Texture</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-hero-info">
+          <span class="product-number">№ 01</span>
+          <h3 class="product-name">Midnight<br /><em>Obsidian</em></h3>
+          <div class="gold-divider"></div>
+          <p class="product-desc">
+            A 72% single-origin Venezuelan cacao ice cream, crowned with hand-applied edible gold leaf. Slow-churned for an impossibly silky consistency, then draped in a warm dark ganache cascade. The pinnacle of frozen luxury.
+          </p>
+          <ul class="product-details">
+            <li><span class="detail-icon">◈</span><span>Single-Origin Venezuelan Cacao</span></li>
+            <li><span class="detail-icon">◈</span><span>Hand-Applied 24K Gold Leaf</span></li>
+            <li><span class="detail-icon">◈</span><span>Slow-Churned 72 Hours</span></li>
+            <li><span class="detail-icon">◈</span><span>Nitrogen Frozen at −196°C</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-gold" id="order-obsidian-btn">
+            <span>Order Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <!-- NAYI FLAVOR CARDS GRID (IMAGES KE SATH) -->
+      <div class="flavor-grid">
+        
+        <!-- Flavor Card 1: Black Velvet Truffle -->
+        <div class="flavor-card reveal" id="flavor-card-1">
+          <div class="flavor-card-inner">
+            <div class="flavor-img-wrapper">
+              <img src="blackvalvettruffle.png" alt="Black Velvet Truffle" class="flavor-img" />
+            </div>
+            <div class="flavor-text-wrap">
+              <h4 class="flavor-name">Black Velvet Truffle</h4>
+              <p class="flavor-desc">Activated charcoal gelato swirled with Belgian white chocolate mousse and black truffle honey.</p>
+              <div class="flavor-price">₹ 890</div>
+              <a href="#contact" class="btn-sm-gold" id="order-velvet-btn">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flavor Card 2: Espresso Noir -->
+        <div class="flavor-card reveal" id="flavor-card-2">
+          <div class="flavor-card-inner">
+            <div class="flavor-img-wrapper">
+              <img src="Expressonoir.png" alt="Espresso Noir" class="flavor-img" />
+            </div>
+            <div class="flavor-text-wrap">
+              <h4 class="flavor-name">Espresso Noir</h4>
+              <p class="flavor-desc">Cold-brew espresso sorbet, caramelized cocoa nibs, and a swirl of bourbon caramel.</p>
+              <div class="flavor-price">₹ 750</div>
+              <a href="#contact" class="btn-sm-gold" id="order-espresso-btn">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flavor Card 3: Midnight Praline -->
+        <div class="flavor-card reveal" id="flavor-card-3">
+          <div class="flavor-card-inner">
+            <div class="flavor-img-wrapper">
+              <img src="midnightpraline.png" alt="Midnight Praline" class="flavor-img" />
+            </div>
+            <div class="flavor-text-wrap">
+              <h4 class="flavor-name">Midnight Praline</h4>
+              <p class="flavor-desc">Dark hazelnut praline ice cream layered with obsidian chocolate ribbons and sea salt crystals.</p>
+              <div class="flavor-price">₹ 820</div>
+              <a href="#contact" class="btn-sm-gold" id="order-praline-btn">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FLAVOR CARDS GRID END -->
+
+    </div>
+  </section>
+  <!-- ─────────────── OUR CRAFT SECTION ─────────────── -->
+  <section class="craft" id="craft">
+    <div class="craft-bg-art" aria-hidden="true"></div>
+    <div class="container">
+      <div class="craft-grid">
+        <div class="craft-text reveal">
+          <span class="section-eyebrow">— Our Craft —</span>
+          <h2 class="section-title">Born from<br /><em>Obsession</em></h2>
+          <div class="gold-divider"></div>
+          <p class="craft-desc">
+            At SAMD, every scoop is the result of an uncompromising ritual. We source only the world's rarest cacao — harvested from century-old estates in Venezuela, Madagascar, and Peru.
+          </p>
+          <p class="craft-desc">
+            Our master artisans use nitrogen flash-freezing at −196°C to lock in flavour molecules that conventional freezing destroys, delivering an impossibly smooth, dense experience with every taste.
+          </p>
+          <div class="craft-stats">
+            <div class="stat-item">
+              <span class="stat-number" data-target="72">0</span><span class="stat-unit">%</span>
+              <span class="stat-label">Min. Cacao Purity</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="196">0</span><span class="stat-unit">°C</span>
+              <span class="stat-label">Freeze Temperature</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="24">0</span><span class="stat-unit">K</span>
+              <span class="stat-label">Gold Leaf Grade</span>
+            </div>
+          </div>
+        </div>
+        <div class="craft-visuals reveal">
+          <div class="craft-card-stack">
+            <div class="craft-card cc1">
+              <div class="cc-icon">🧊</div>
+              <h5>Nitrogen Frozen</h5>
+              <p>Flash-frozen at −196°C to preserve every flavour molecule</p>
+            </div>
+            <div class="craft-card cc2">
+              <div class="cc-icon">🌍</div>
+              <h5>Rare Origin Cacao</h5>
+              <p>Sourced from century-old estates across three continents</p>
+            </div>
+            <div class="craft-card cc3">
+              <div class="cc-icon">✨</div>
+              <h5>Gold Leaf Artistry</h5>
+              <p>24K edible gold applied by hand on every signature creation</p>
+            </div>
+            <div class="craft-card cc4">
+              <div class="cc-icon">🏆</div>
+              <h5>Award Winning</h5>
+              <p>Recognised as South Asia's finest artisan ice cream parlor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────────── TESTIMONIALS ─────────────── -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">— Voices of Indulgence —</span>
+        <h2 class="section-title">What They Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal" id="testi-1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Midnight Obsidian is unlike anything I've ever tasted. The gold leaf, the ganache — every detail speaks of obsessive craftsmanship."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <span class="testi-name">Arjun Mehta</span>
+              <span class="testi-title">Michelin-Star Chef, Mumbai</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal featured-testi" id="testi-2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"SAMD redefines what luxury dessert means in India. The atmosphere, the presentation, the flavour — it's a full sensory ceremony."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">P</div>
+            <div>
+              <span class="testi-name">Priya Sharma</span>
+              <span class="testi-title">Food Critic, Condé Nast Traveller India</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" id="testi-3">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Espresso Noir is my ritual. Cold, intense, perfect. This place understands that true luxury is about depth, not decoration."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div>
+              <span class="testi-name">Rohan Kapoor</span>
+              <span class="testi-title">Executive Director, The Leela Hotels</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────────── CONTACT SECTION ─────────────── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-eyebrow">— Reserve Your Experience —</span>
+          <h2 class="section-title">Get in<br /><em>Touch</em></h2>
+          <div class="gold-divider"></div>
+          <p class="contact-intro">
+            We welcome reservations for private tastings, corporate gifting, and special commissions. Reach out and let us craft something extraordinary for you.
+          </p>
+          
+          <!-- MODIFIED CONTACT DETAILS: DIRECT CALL, EMAIL, AND WHATSAPP -->
+          <ul class="contact-details">
+            <li class="contact-detail-item" id="contact-phone">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div class="contact-text">
+                <span class="contact-label">Call Us</span>
+                <a href="tel:+917567237009" class="contact-value">+91 75672 37009</a>
+              </div>
+            </li>
+            
+            <li class="contact-detail-item" id="contact-email">
+              <div class="contact-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-text">
+                <span class="contact-label">Email Us</span>
+                <a href="mailto:vedipanchal735@gmail.com?subject=Inquiry%20for%20SAMD" class="contact-value">vedipanchal735@gmail.com</a>
+              </div>
+            </li>
+            
+            <li class="contact-detail-item" id="contact-whatsapp">
+              <div class="contact-icon-wrap">
+                <!-- Message Bubble Icon for WhatsApp -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <div class="contact-text">
+                <span class="contact-label">WhatsApp</span>
+                <a href="https://wa.me/917567237009?text=Hello%20SAMD,%20I%20want%20to%20reserve%20a%20taste!" target="_blank" class="contact-value">Chat with us instantly</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <!-- Contact Form -->
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="form-name" class="form-label">Your Name</label>
+              <input type="text" id="form-name" name="name" class="form-input" placeholder="e.g. Arjun Mehta" required />
+            </div>
+            <div class="form-group">
+              <label for="form-email" class="form-label">Email Address</label>
+              <input type="email" id="form-email" name="email" class="form-input" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="form-occasion" class="form-label">Occasion</label>
+              <select id="form-occasion" name="occasion" class="form-input form-select">
+                <option value="">Select an occasion…</option>
+                <option value="dine-in">Private Dine-In</option>
+                <option value="gifting">Corporate Gifting</option>
+                <option value="commission">Custom Commission</option>
+                <option value="event">Event Catering</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="form-message" class="form-label">Your Message</label>
+              <textarea id="form-message" name="message" class="form-input form-textarea" placeholder="Tell us about your vision…" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold full-width" id="submit-contact-btn">
+              <span>Send Your Enquiry</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────────── FOOTER ─────────────── -->
+  <footer class="footer" id="footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">SAMD</span>
+          <p class="footer-tagline">Savor the Darkness</p>
+          <p class="footer-brand-desc">South Asia's most exclusive artisan ice cream experience. Crafted with obsession, served with ceremony.</p>
+        </div>
+        <div class="footer-nav-col">
+          <h6 class="footer-heading">Navigate</h6>
+          <ul class="footer-links">
+            <li><a href="#hero" id="footer-home">Home</a></li>
+            <li><a href="#collection" id="footer-collection">Collection</a></li>
+            <li><a href="#craft" id="footer-craft">Our Craft</a></li>
+            <li><a href="#contact" id="footer-contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h6 class="footer-heading">Contact</h6>
+          <ul class="footer-links">
+            <li><a href="tel:+917567237009" id="footer-phone">+91 75672 37009</a></li>
+            <li><a href="mailto:vedipanchal735@gmail.com" id="footer-email">vedipanchal735@gmail.com</a></li>
+            <li><span>Mon – Sun, 12:00 – 22:00</span></li>
+          </ul>
+        </div>
+        <div class="footer-social-col">
+          <h6 class="footer-heading">Follow</h6>
+          <div class="social-links">
+            <a href="#" class="social-link" id="social-instagram" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" id="social-twitter" aria-label="Twitter / X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="#" class="social-link" id="social-facebook" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy"> All rights reserved. Crafted with obsession.</span>
+        <span class="footer-made">Savor the Darkness ✦</span>
+      </div>
+    </div>
+  </footer>
+  <!-- Toast notification -->
+  <div class="toast" id="form-toast" role="alert" aria-live="polite">
+    <span class="toast-icon">✦</span>
+    <span id="toast-message">Your enquiry has been sent. We'll be in touch soon.</span>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
